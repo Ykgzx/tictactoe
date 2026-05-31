@@ -84,7 +84,7 @@ Reply with ONLY a single number (0-8) representing your chosen position. No expl
     const data: GeminiResponse = await response.json();
     const text = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ?? '';
 
-    // Parse the number from the response
+    
     const match = text.match(/\d/);
     if (match) {
       const move = parseInt(match[0], 10);
@@ -93,12 +93,12 @@ Reply with ONLY a single number (0-8) representing your chosen position. No expl
       }
     }
 
-    // Fallback: AI returned invalid move, pick random
+    
     console.warn(`AI returned invalid move: "${text}". Using random fallback.`);
     return getRandomMove(board);
   } catch (error) {
     if (error instanceof Error && error.message.startsWith('API Error')) {
-      throw error; // Re-throw API errors so the UI can show them
+      throw error;
     }
     console.error('Gemini API call failed:', error);
     return getRandomMove(board);

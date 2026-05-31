@@ -7,15 +7,15 @@ type CellValue = 'X' | 'O' | null;
 const API_KEY = import.meta.env.VITE_GEMINI_API_KEY || '';
 
 const WINNING_COMBINATIONS = [
-  // Rows
+  
   [0, 1, 2],
   [3, 4, 5],
   [6, 7, 8],
-  // Columns
+  
   [0, 3, 6],
   [1, 4, 7],
   [2, 5, 8],
-  // Diagonals
+  
   [0, 4, 8],
   [2, 4, 6],
 ];
@@ -45,14 +45,14 @@ function App() {
   const result = getWinner(board);
   const gameOver = !!result || isDraw(board);
 
-  // AI turn
+  
   const makeAIMove = useCallback(async () => {
     if (gameOver || isPlayerTurn || aiThinking) return;
 
     setAiThinking(true);
     setErrorMsg('');
 
-    // Small delay to make it feel more natural
+    
     await new Promise((resolve) => setTimeout(resolve, 600));
 
     try {
@@ -81,7 +81,7 @@ function App() {
     }
   }, [isPlayerTurn, gameOver, makeAIMove]);
 
-  // Check winner after each board update
+  
   useEffect(() => {
     const res = getWinner(board);
     if (res) {
@@ -139,7 +139,7 @@ function App() {
           <h1 className="game-title">Tic Tac Toe</h1>
           <p className="game-subtitle">Player vs AI</p>
 
-          {/* Score Bar */}
+          
           <div className="score-bar">
             <div className="score-item">
               <div className="score-label player-label">คุณ (X)</div>
@@ -157,7 +157,7 @@ function App() {
             </div>
           </div>
 
-          {/* Status */}
+          
           <div className={`status-bar ${getStatusClass()}`}>
             {getStatusText()}
             {aiThinking && (
@@ -169,10 +169,10 @@ function App() {
             )}
           </div>
 
-          {/* Error */}
+          
           {errorMsg && <div className="api-key-error">{errorMsg}</div>}
 
-          {/* Board */}
+          
           <div className="game-board">
             {board.map((cell, index) => {
               const isWinning = winningLine.includes(index);
@@ -201,7 +201,7 @@ function App() {
             })}
           </div>
 
-          {/* Button */}
+          
           <button className="btn-primary" onClick={resetGame}>
             {gameOver ? 'เล่นอีกครั้ง' : 'เริ่มใหม่'}
           </button>
